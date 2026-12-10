@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bharat-bullion-api
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: METALPRICE_API_KEY
+        sync: false
+      - key: BULLION_CORS_ALLOWED_ORIGINS
+        value: "*"
